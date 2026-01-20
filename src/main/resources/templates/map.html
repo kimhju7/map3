@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>VWorld 지도</title>
+
+    <!-- VWorld OpenLayers -->
+    <script type="text/javascript" src="https://map.vworld.kr/js/vworldMapInit.js.do?version=2.0&apiKey=88D8216B-D2D1-3612-9E2C-DCA234D963AC"></script>
+    <link rel = "stylesheet" href="/css/style.css">
+    <style>
+        body { margin: 0; }
+        #map { width: 100%; height: 100vh; }
+        #searchBox {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="searchBox">
+    <input type="text" id="keyword" placeholder="주소 또는 장소 검색">
+    <button onclick="search()">검색</button>
+</div>
+
+<div id="map"></div>
+
+
+<div id="layerBox">
+    <label>
+        <input type="checkbox" checked onchange="togglePointLayer('cctv',this.checked)">
+        CCTV
+    </label><br>
+
+    <label>
+        <input type="checkbox" checked onchange="togglePointLayer('police',this.checked)">
+        Police
+    </label><br>
+
+    <label>
+        <input type="checkbox" checked onchange="togglePointLayer('streetlight',this.checked)">
+        Streetlight
+    </label><br>
+
+    <hr>
+
+    <label>
+        <input type="checkbox" onclick="toggleRiskGrid(this.checked)">
+        히트맵
+    </label>
+
+
+    <br>
+    <label>
+        <input type="checkbox" onchange="togglePopulationRisk(this.checked)">
+        통합 히트맵
+    </label>
+
+    <label>
+        <input type="checkbox" onchange="togglePopulationPolygon(this.checked)">
+        동 위험도 Polygon
+    </label>
+
+    <br>
+
+</div>
+
+<br>
+<div id="status-display" style="position: absolute; bottom: 420px; left: 10px; z-index: 1000;
+     background: rgba(255, 255, 255, 0.9); padding: 15px; border-radius: 8px;
+     box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-family: sans-serif;">
+    <h4 style="margin: 0 0 10px 0; border-bottom: 1px solid #ddd; padding-bottom: 5px;">안전 시설물 통계</h4>
+    <div style="color: #d32f2f;">📷 CCTV: <span id="cctv-count">로딩 중...</span></div>
+    <div style="color: #1976d2;">🚨 경찰소: <span id="police-count">로딩 중...</span></div>
+    <div style="color: #f57c00;">💡 가로등: <span id="streetlight-count">로딩 중...</span></div>
+</div>
+
+
+
+
+
+
+
+<script src="/js/map.js"></script>
+<script src="/js/population.js"></script>
+<script src="/js/populationPolygon.js"></script>
+
+
+
+</body>
+</html>
